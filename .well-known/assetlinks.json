@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.laylis.app",
+        "sha256_cert_fingerprints": ["95:8B:29:87:9B:3A:8A:63:C4:BF:76:74:98:50:22:41:65:F9:03:E2:41:9E:1F:84:BB:FE:5F:B2:26:81:05:B0"]
+      }
+    }]
