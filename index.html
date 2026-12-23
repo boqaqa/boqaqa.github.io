@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#800020">
+<meta name="color-scheme" content="only light">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,14 +14,15 @@
 <title>Laylis</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--fs-md:13px;--radius-md:12px}
+:root{--fs-md:13px;--radius-md:12px;color-scheme:only light}
+:root.dark{color-scheme:dark}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;height:100dvh;overflow:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#FCFAFB;color:#2C000B;font-size:var(--fs-md);line-height:1.35;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-body.dark{background:#0D0507;color:#FCE8EC}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#FFFFFF;color:#2C000B;font-size:var(--fs-md);line-height:1.35;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.dark{background:#000;color:#FFF}
 #app{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden}
 #top{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid #f0e8eb;flex-shrink:0}
-body.dark #top{background:#1A0A0F;border-color:#2A1016}
+body.dark #top{background:#0E0E0E;border-color:#262626}
 .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#800020,#B3244A);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
 .title{font-weight:800;font-size:14px}
 .spacer{flex:1}
@@ -31,29 +33,34 @@ body.dark #top{background:#1A0A0F;border-color:#2A1016}
 body.dark .btn-ico:active{background:#333}
 #main{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px;-webkit-overflow-scrolling:touch}
 #nav{display:flex;background:#fff;border-top:1px solid #f0e8eb;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom)}
-body.dark #nav{background:#1A0A0F;border-color:#2A1016}
+body.dark #nav{background:#0E0E0E;border-color:#262626}
 .nav{flex:1;padding:6px 0 7px;text-align:center;background:transparent;border:none;cursor:pointer;color:#9B8A90;font-size:9.5px;font-weight:800;position:relative;font-family:inherit;min-width:0}
 .nav.active{color:#800020}
 body.dark .nav.active{color:#FF6B8A}
 .nav .ic{display:block;font-size:18px;margin-bottom:1px;line-height:1}
 .nav .nb{position:absolute;top:2px;right:16%;background:#EF4444;color:#fff;font-size:8px;font-weight:800;padding:1px 4px;border-radius:10px;min-width:14px}
 .card{background:#fff;border-radius:var(--radius-md);padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.04);width:100%;overflow:hidden}
-body.dark .card{background:#1A0A0F}
+body.dark .card{background:#0E0E0E}
+.card,.hs-stat,.hs-chart,.hs-ach{border:1px solid #EDE3E6}
+body.dark .card,body.dark .hs-stat,body.dark .hs-chart,body.dark .hs-ach{border-color:#262626}
+.tk-card{box-shadow:0 0 0 1px #EDE3E6}
+body.dark .tk-card{box-shadow:0 0 0 1px #262626}
 .card h3{font-size:13px;margin-bottom:8px;font-weight:900}
 .btn{padding:8px 16px;border-radius:14px;border:none;background:#F3E7EA;color:#2C000B;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
-body.dark .btn{background:#2A1016;color:#FCE8EC}
+body.dark .btn{background:#262626;color:#FCE8EC}
 .btn-p{background:#800020;color:#fff}
 body.dark .btn-p{background:#B3244A}
 .chip{padding:5px 11px;border-radius:14px;border:1px solid #e8dfe2;background:#fff;font-size:11px;font-weight:700;cursor:pointer;margin:2px;font-family:inherit;color:inherit;white-space:nowrap}
-body.dark .chip{background:#1A0A0F;border-color:#333;color:#FCE8EC}
+body.dark .chip{background:#0E0E0E;border-color:#333;color:#FCE8EC}
 .chip.on{background:#800020;color:#fff;border-color:#800020}
+body.dark .chip.on{background:#B3244A;color:#fff;border-color:#B3244A}
 .motiv{background:linear-gradient(135deg,#800020,#450011);color:#fff;padding:12px;border-radius:var(--radius-md);margin-bottom:10px;font-style:italic;font-size:12px;display:flex;align-items:center;gap:8px}
 .motiv .e{color:#FFD36A;font-weight:800;font-size:9px;font-style:normal;display:block;margin-bottom:3px;letter-spacing:1px}
 .motiv .q{flex:1;min-width:0}
 .ring{position:relative;width:min(240px,58vw);height:min(240px,58vw);margin:10px auto 6px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .bg{fill:none;stroke:#F0E8EB;stroke-width:11}
-body.dark .ring .bg{stroke:#2A1016}
+body.dark .ring .bg{stroke:#262626}
 .ring .fg{fill:none;stroke:#800020;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .3s ease}
 body.dark .ring .fg{stroke:#FF6B8A}
 .ring .center{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -64,13 +71,13 @@ body.dark .label{color:#FF6B8A}
 .controls{display:flex;justify-content:center;gap:8px;margin-top:10px;align-items:center}
 .round{width:40px;height:40px;border-radius:50%;border:none;background:#F3E7EA;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:inherit}
 .round:active{transform:scale(.9)}
-body.dark .round{background:#2A1016;color:#FCE8EC}
+body.dark .round{background:#262626;color:#FCE8EC}
 .progress{height:6px;background:#F0E8EB;border-radius:20px;overflow:hidden;margin-top:6px}
-body.dark .progress{background:#2A1016}
+body.dark .progress{background:#262626}
 .progress > div{height:100%;background:#800020;border-radius:20px;transition:width .4s ease}
 body.dark .progress > div{background:#FF6B8A}
 .daily-compact{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;background:#F3E7EA;border-radius:10px;font-size:11px;font-weight:800;transition:all .4s ease}
-body.dark .daily-compact{background:#2A1016}
+body.dark .daily-compact{background:#262626}
 .daily-compact.done{background:linear-gradient(135deg,#10B981,#059669);color:#fff}
 .daily-compact .dg-label{display:flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0}
 .daily-compact .dg-val{color:#800020;white-space:nowrap;flex-shrink:0}
@@ -84,10 +91,10 @@ body.dark .daily-compact .dg-val{color:#FF6B8A}
 .quick-title{font-size:9px;font-weight:900;color:#9B8A90;letter-spacing:1px}
 .quick-row{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .quick{padding:7px 11px;border:1.5px solid #e8dfe2;background:#fff;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;color:inherit;display:flex;align-items:center;gap:4px}
-body.dark .quick{background:#1A0A0F;border-color:#333;color:#FCE8EC}
+body.dark .quick{background:#0E0E0E;border-color:#333;color:#FCE8EC}
 .quick.on{background:#0EA5E9;border-color:#0284C7;color:#fff}
 .row{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #f0e8eb;border-radius:10px;margin-bottom:6px;background:#fff}
-body.dark .row{background:#1A0A0F;border-color:#2A1016}
+body.dark .row{background:#0E0E0E;border-color:#262626}
 .row.on{border-color:#800020;background:#FFF5F8}
 .tog{width:40px;height:22px;background:#DDD;border-radius:14px;position:relative;cursor:pointer;flex-shrink:0;border:0;appearance:none;-webkit-appearance:none}
 .tog::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.2s}
@@ -100,11 +107,11 @@ body.dark .row{background:#1A0A0F;border-color:#2A1016}
 .emoji-big{font-size:42px;line-height:1}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .day{aspect-ratio:1;border-radius:8px;background:#F3E7EA;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#9B8A90;min-width:0}
-body.dark .day{background:#2A1016}
+body.dark .day{background:#262626}
 .day.on{background:#800020;color:#fff}
 .day .d{font-size:12px;margin-top:1px}
 .inp{width:100%;padding:9px 11px;border:1px solid #e8dfe2;border-radius:9px;font-size:12px;font-family:inherit;background:#fff;color:#2C000B;outline:none}
-body.dark .inp{background:#1A0A0F;border-color:#333;color:#FCE8EC}
+body.dark .inp{background:#0E0E0E;border-color:#333;color:#FCE8EC}
 .inp:focus{border-color:#800020}
 .tk-hero{background:linear-gradient(135deg,#800020 0%,#B91C3C 60%,#F59E0B 100%);color:#fff;padding:14px;border-radius:var(--radius-md);margin-bottom:10px}
 .tk-hero h2{font-size:15px;margin-bottom:2px;font-weight:900}
@@ -114,19 +121,19 @@ body.dark .inp{background:#1A0A0F;border-color:#333;color:#FCE8EC}
 .tk-stat b{display:block;font-size:16px;line-height:1.1;font-weight:900}
 .tk-stat span{font-size:7.5px;opacity:.9;font-weight:800;letter-spacing:.5px}
 .tk-filters{display:flex;gap:3px;margin-bottom:10px;background:#F3E7EA;padding:3px;border-radius:10px}
-body.dark .tk-filters{background:#2A1016}
+body.dark .tk-filters{background:#262626}
 .tk-filter{flex:1;padding:6px 3px;border:none;background:transparent;border-radius:7px;font-size:10px;font-weight:800;color:#9B8A90;cursor:pointer;font-family:inherit;white-space:nowrap;min-width:0}
 .tk-filter.active{background:#800020;color:#fff}
 .tk-add{background:#fff;border-radius:var(--radius-md);padding:12px;margin-bottom:10px;border:1.5px dashed #F3E7EA}
-body.dark .tk-add{background:#1A0A0F;border-color:#2A1016}
+body.dark .tk-add{background:#0E0E0E;border-color:#262626}
 .tk-pom-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .pom-step{display:flex;align-items:center;gap:4px;background:#F3E7EA;border-radius:9px;padding:3px;flex-shrink:0}
-body.dark .pom-step{background:#2A1016}
+body.dark .pom-step{background:#262626}
 .pom-step button{width:26px;height:26px;border-radius:6px;border:none;background:#fff;color:#800020;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
-body.dark .pom-step button{background:#1A0A0F;color:#FF6B8A}
+body.dark .pom-step button{background:#0E0E0E;color:#FF6B8A}
 .pom-step span{min-width:20px;text-align:center;font-weight:800;font-size:12px}
 .tk-card{background:#fff;border-radius:11px;padding:9px 11px;margin-bottom:7px;display:flex;gap:8px;align-items:flex-start;border-left:3px solid #800020}
-body.dark .tk-card{background:#1A0A0F}
+body.dark .tk-card{background:#0E0E0E}
 .tk-card.done{opacity:.55;border-left-color:#10B981;background:#F6FFFB}
 body.dark .tk-card.done{background:#0F1F1A}
 .tk-card.cat-study{border-left-color:#3B82F6}
@@ -136,7 +143,7 @@ body.dark .tk-card.done{background:#0F1F1A}
 .tk-card.cat-creative{border-left-color:#EC4899}
 .tk-card.cat-other{border-left-color:#6B7280}
 .tk-check{width:26px;height:26px;border-radius:50%;border:2px solid #DDD;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:12px;font-weight:bold;font-family:inherit;color:transparent}
-body.dark .tk-check{background:#1A0A0F;border-color:#444}
+body.dark .tk-check{background:#0E0E0E;border-color:#444}
 .tk-check.on{background:#10B981;border-color:#10B981;color:#fff}
 .tk-body{flex:1;min-width:0}
 .tk-name{font-size:12px;font-weight:800;line-height:1.3;word-break:break-word}
@@ -152,7 +159,7 @@ body.dark .tk-check{background:#1A0A0F;border-color:#444}
 .tk-cat-other{background:#F3F4F6;color:#4B5563}
 .tk-poms{display:flex;gap:2px;margin-top:5px;align-items:center;flex-wrap:wrap}
 .tk-pom{width:10px;height:10px;border-radius:50%;background:#EEE;border:1.5px solid #DDD}
-body.dark .tk-pom{background:#2A1016;border-color:#444}
+body.dark .tk-pom{background:#262626;border-color:#444}
 .tk-pom.filled{background:#800020;border-color:#800020}
 body.dark .tk-pom.filled{background:#FF6B8A;border-color:#FF6B8A}
 .tk-pom-count{margin-left:5px;font-size:9px;font-weight:800;color:#800020}
@@ -179,14 +186,14 @@ body.dark .tk-empty h4{color:#FF6B8A}
 .hs-hero-msg{font-size:11px;opacity:.95;margin-top:4px}
 .hs-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
 .hs-stat{background:#fff;border-radius:11px;padding:9px 4px;text-align:center;position:relative;overflow:hidden;min-width:0}
-body.dark .hs-stat{background:#1A0A0F}
+body.dark .hs-stat{background:#0E0E0E}
 .hs-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:var(--c,#800020)}
 .hs-stat .ic{font-size:16px;margin-bottom:3px;line-height:1}
 .hs-stat b{display:block;font-size:16px;font-weight:900;color:var(--c,#800020);line-height:1.1}
 body.dark .hs-stat b{color:var(--c,#FF6B8A)}
 .hs-stat span{font-size:8px;color:#9B8A90;font-weight:800;letter-spacing:.5px}
 .hs-chart{background:#fff;border-radius:var(--radius-md);padding:12px;margin-bottom:10px}
-body.dark .hs-chart{background:#1A0A0F}
+body.dark .hs-chart{background:#0E0E0E}
 .hs-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px}
 .hs-chart-head h3{font-size:12px;font-weight:900}
 .hs-chart-head .sum{font-size:10px;color:#9B8A90;font-weight:800;white-space:nowrap}
@@ -198,13 +205,13 @@ body.dark .hs-bar-v{color:#FF6B8A}
 body.dark .hs-bar{background:linear-gradient(to top,#B3244A,#FF6B8A)}
 .hs-bar.today{background:linear-gradient(to top,#F59E0B,#FBBF24)}
 .hs-bar.empty{background:#EEE}
-body.dark .hs-bar.empty{background:#2A1016}
+body.dark .hs-bar.empty{background:#262626}
 .hs-bar-l{font-size:8px;font-weight:800;color:#9B8A90;margin-top:4px}
 .hs-ach{background:#fff;border-radius:var(--radius-md);padding:12px;margin-bottom:10px}
-body.dark .hs-ach{background:#1A0A0F}
+body.dark .hs-ach{background:#0E0E0E}
 .hs-ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .hs-badge{aspect-ratio:1;border-radius:10px;background:#F3E7EA;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;text-align:center;min-width:0}
-body.dark .hs-badge{background:#2A1016}
+body.dark .hs-badge{background:#262626}
 .hs-badge.locked{opacity:.35;filter:grayscale(1)}
 .hs-badge.on{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
 .hs-badge .bic{font-size:18px;line-height:1}
@@ -253,7 +260,7 @@ body.dark .hs-badge{background:#2A1016}
 .adag-hero h2{font-size:14px;font-weight:900;margin-bottom:3px}
 .adag-hero p{font-size:10.5px;opacity:.9;line-height:1.4}
 .adag-card{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid #f0e8eb;border-radius:12px;padding:14px;cursor:pointer;color:inherit;width:100%;margin-bottom:10px;transition:transform .15s ease,border-color .15s ease}
-body.dark .adag-card{background:#1A0A0F;border-color:#2A1016}
+body.dark .adag-card{background:#0E0E0E;border-color:#262626}
 .adag-card:active{transform:scale(.98)}
 .adag-card:hover{border-color:#800020}
 .adag-card .ic{font-size:34px;line-height:1;flex-shrink:0}
@@ -264,24 +271,24 @@ body.dark .adag-card .ds{color:#C08A9A}
 .adag-tag{font-size:9px;font-weight:900;padding:3px 8px;border-radius:8px}
 .adag-tag.gold{background:#FFF3D6;color:#7A4A00}
 .adag-tag.red{background:#FCE7EC;color:#800020}
-body.dark .adag-tag.gold{background:#2A1016;color:#F5B000}
+body.dark .adag-tag.gold{background:#262626;color:#F5B000}
 body.dark .adag-tag.red{background:#3A1020;color:#FF6B8A}
-.mg-screen{position:fixed;inset:0;z-index:500;background:#FCFAFB;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-body.dark .mg-screen{background:#0D0507}
+.mg-screen{position:fixed;inset:0;z-index:500;background:#FFFFFF;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.dark .mg-screen{background:#000}
 .mg-screen.open{transform:translateY(0)}
 .mg-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #f0e8eb;flex-shrink:0}
-body.dark .mg-head{border-color:#2A1016}
+body.dark .mg-head{border-color:#262626}
 .mg-back{width:34px;height:34px;border-radius:10px;border:none;background:#FFF3D6;color:#7A4A00;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-family:inherit}
-body.dark .mg-back{background:#2A1016;color:#F0B8C4}
+body.dark .mg-back{background:#262626;color:#F0B8C4}
 .mg-title{font-weight:900;font-size:14px;flex:1}
 .mg-score{font-size:11px;font-weight:900;color:#800020;background:#FFF3D6;padding:4px 10px;border-radius:12px;min-height:22px;display:flex;align-items:center;white-space:nowrap}
-body.dark .mg-score{background:#2A1016;color:#F0B8C4}
+body.dark .mg-score{background:#262626;color:#F0B8C4}
 .mg-score:empty{display:none}
 .mg-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 30px}
 .mg-screen.themed-game .mg-body{padding:0;display:flex;flex-direction:column;overflow:hidden}
 .nc-root{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column}
 .nc-stats{background:#fff;border:1px solid #f0e8eb;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-shrink:0}
-body.dark .nc-stats{background:#1A0A0F;border-color:#2A1016}
+body.dark .nc-stats{background:#0E0E0E;border-color:#262626}
 .nc-stat-lbl{font-size:10px;font-weight:800;color:#9B8A90;letter-spacing:1px;text-transform:uppercase}
 .nc-stat-val{font-size:17px;font-weight:900;margin-top:2px;color:#2C000B}
 body.dark .nc-stat-val{color:#FCE8EC}
@@ -289,16 +296,16 @@ body.dark .nc-stat-val{color:#FCE8EC}
 body.dark .nc-stat-val.gold{color:#FF6B8A}
 .nc-round-dots{display:flex;gap:4px;align-items:center}
 .nc-rdot{width:6px;height:6px;border-radius:50%;background:#F0E8EB;transition:all .25s}
-body.dark .nc-rdot{background:#2A1016}
+body.dark .nc-rdot{background:#262626}
 .nc-rdot.on{background:#800020;box-shadow:0 0 8px rgba(128,0,32,.45)}
 body.dark .nc-rdot.on{background:#FF6B8A;box-shadow:0 0 8px rgba(255,107,138,.45)}
 .nc-rt-wrap{background:#fff;border:1px solid #f0e8eb;border-radius:12px;padding:8px 12px;margin-bottom:10px;flex-shrink:0}
-body.dark .nc-rt-wrap{background:#1A0A0F;border-color:#2A1016}
+body.dark .nc-rt-wrap{background:#0E0E0E;border-color:#262626}
 .nc-rt-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:900;color:#9B8A90;letter-spacing:1px;text-transform:uppercase}
 .nc-rt-top b{color:#800020;font-size:13px}
 body.dark .nc-rt-top b{color:#FF6B8A}
 .nc-rt-bar{height:6px;border-radius:99px;background:#F0E8EB;overflow:hidden;margin-top:6px}
-body.dark .nc-rt-bar{background:#2A1016}
+body.dark .nc-rt-bar{background:#262626}
 .nc-rt-bar>div{height:100%;width:100%;background:linear-gradient(90deg,#10B981,#F59E0B,#EF4444);border-radius:99px;transition:width .1s linear}
 .nc-stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 0}
 .nc-play{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -315,17 +322,17 @@ body.dark .nc-delta-box.pulse{border-color:#F5B000}
 body.dark .nc-delta-num{color:#FFC107}
 .nc-step-dots{display:flex;gap:8px}
 .nc-sdot{width:9px;height:9px;border-radius:50%;background:#F0E8EB;transition:all .2s}
-body.dark .nc-sdot{background:#2A1016}
+body.dark .nc-sdot{background:#262626}
 .nc-sdot.on{background:#800020}
 body.dark .nc-sdot.on{background:#FF6B8A}
 .nc-hint{font-size:13px;color:#9B8A90;font-weight:600;text-align:center}
 .nc-ans{display:flex;flex-direction:column;align-items:center;gap:14px}
 .nc-prog{width:100%;height:4px;border-radius:99px;background:#F0E8EB;overflow:hidden}
-body.dark .nc-prog{background:#2A1016}
+body.dark .nc-prog{background:#262626}
 .nc-prog>div{height:100%;background:linear-gradient(90deg,#800020,#B3244A);border-radius:99px;transition:width .3s ease}
 body.dark .nc-prog>div{background:linear-gradient(90deg,#FF6B8A,#B3244A)}
 .nc-chain-pill{width:100%;background:#fff;border:1px solid #f0e8eb;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:20px;font-weight:900}
-body.dark .nc-chain-pill{background:#1A0A0F;border-color:#2A1016}
+body.dark .nc-chain-pill{background:#0E0E0E;border-color:#262626}
 .nc-chain-pill .num{color:#2C000B}
 body.dark .nc-chain-pill .num{color:#FCE8EC}
 .nc-chain-pill .pos{color:#800020}
@@ -336,9 +343,9 @@ body.dark .nc-chain-pill .q{color:#FF6B8A}
 .nc-q-title{font-size:20px;font-weight:800;text-align:center}
 .nc-opts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .nc-opt{height:102px;border-radius:20px;border:1px solid #f0e8eb;background:#fff;color:#2C000B;font-size:34px;font-weight:900;cursor:pointer;transition:all .15s ease;display:flex;align-items:center;justify-content:center;font-family:inherit}
-body.dark .nc-opt{background:#1A0A0F;border-color:#2A1016;color:#FCE8EC}
+body.dark .nc-opt{background:#0E0E0E;border-color:#262626;color:#FCE8EC}
 .nc-opt:active{transform:scale(.97);background:#FFF3D6}
-body.dark .nc-opt:active{background:#2A1016}
+body.dark .nc-opt:active{background:#262626}
 .nc-opt.good{background:#10B981;border-color:#10B981;color:#fff}
 .nc-opt.bad{background:#EF4444;border-color:#EF4444;color:#fff}
 .nc-opt.dim{opacity:.35}
@@ -351,7 +358,7 @@ body.dark .nc-res .sc{color:#FF6B8A}
 .nc-foot{padding:12px 0 4px;display:flex;justify-content:center;flex-shrink:0}
 .nc-restart{display:flex;align-items:center;gap:8px;background:transparent;border:none;color:#9B8A90;font-size:14px;font-weight:800;cursor:pointer;padding:8px 16px;border-radius:10px;font-family:inherit}
 .nc-restart:active{background:#F3E7EA;color:#800020}
-body.dark .nc-restart:active{background:#2A1016;color:#FF6B8A}
+body.dark .nc-restart:active{background:#262626;color:#FF6B8A}
 .imp-root{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column}
 .imp-intro{text-align:center;padding:16px 8px;margin:auto 0}
 .imp-ic{font-size:64px;line-height:1}
@@ -362,10 +369,10 @@ body.dark .imp-badge{background:#3A1020;color:#FF6B8A}
 .imp-ds b{color:#800020}
 body.dark .imp-ds b{color:#FF6B8A}
 .imp-stages{background:#fff;border:1px solid #f0e8eb;border-radius:12px;padding:14px;margin:0 auto 18px;max-width:320px;text-align:left}
-body.dark .imp-stages{background:#1A0A0F;border-color:#2A1016}
+body.dark .imp-stages{background:#0E0E0E;border-color:#262626}
 .imp-stages .h{font-size:10px;font-weight:900;color:#9B8A90;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase}
 .imp-stages .r{display:flex;justify-content:space-between;font-size:12px;font-weight:800;padding:5px 0;border-bottom:1px solid #F0E8EB}
-body.dark .imp-stages .r{border-color:#2A1016}
+body.dark .imp-stages .r{border-color:#262626}
 .imp-stages .r:last-child{border-bottom:none}
 .imp-stages .r .lv{color:#800020}
 body.dark .imp-stages .r .lv{color:#FF6B8A}
@@ -373,7 +380,7 @@ body.dark .imp-stages .r .lv{color:#FF6B8A}
 body.dark .maroon-btn{background:#B3244A}
 .maroon-btn:active{transform:scale(.96)}
 .imp-prog{height:6px;background:#F0E8EB;border-radius:99px;overflow:hidden;margin-bottom:14px;flex-shrink:0}
-body.dark .imp-prog{background:#2A1016}
+body.dark .imp-prog{background:#262626}
 .imp-prog>div{height:100%;background:linear-gradient(90deg,#800020,#B3244A);border-radius:99px;transition:width .3s}
 body.dark .imp-prog>div{background:linear-gradient(90deg,#FF6B8A,#B3244A)}
 .imp-lbl{text-align:center;font-size:11px;font-weight:900;color:#800020;letter-spacing:1px;margin-bottom:10px}
@@ -382,21 +389,21 @@ body.dark .imp-lbl{color:#FF6B8A}
 .imp-code{text-align:center;font-size:34px;font-weight:900;letter-spacing:6px;color:#800020;margin:26px 0;font-family:monospace}
 body.dark .imp-code{color:#FF6B8A}
 .imp-timer{height:6px;background:#F0E8EB;border-radius:99px;overflow:hidden;max-width:320px;width:100%;margin:0 auto;flex-shrink:0}
-body.dark .imp-timer{background:#2A1016}
+body.dark .imp-timer{background:#262626}
 .imp-timer>div{height:100%;background:linear-gradient(90deg,#10B981,#F59E0B,#EF4444);width:100%}
 .imp-input{text-align:center;font-size:26px;font-weight:900;letter-spacing:6px;color:#800020;margin:20px 0;min-height:36px;font-family:monospace}
 body.dark .imp-input{color:#FF6B8A}
 .imp-keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:320px;width:100%;margin:0 auto}
 .imp-key{height:56px;border-radius:14px;border:1px solid #f0e8eb;background:#fff;font-size:22px;font-weight:900;color:#2C000B;cursor:pointer;font-family:monospace;transition:all .15s ease}
-body.dark .imp-key{background:#1A0A0F;border-color:#2A1016;color:#FCE8EC}
+body.dark .imp-key{background:#0E0E0E;border-color:#262626;color:#FCE8EC}
 .imp-key:active{transform:scale(.94);background:#FFF3D6;border-color:#800020}
-body.dark .imp-key:active{background:#2A1016;border-color:#FF6B8A}
+body.dark .imp-key:active{background:#262626;border-color:#FF6B8A}
 .imp-clear{display:block;margin:16px auto 0;padding:9px 20px;border-radius:10px;border:none;background:#F3E7EA;color:#800020;font-weight:900;font-size:11px;cursor:pointer;font-family:inherit}
-body.dark .imp-clear{background:#2A1016;color:#FF6B8A}
+body.dark .imp-clear{background:#262626;color:#FF6B8A}
 .imp-foot{padding:14px 0 0;display:flex;justify-content:center;flex-shrink:0}
 .imp-restart{display:flex;align-items:center;gap:8px;background:transparent;border:none;color:#9B8A90;font-size:13px;font-weight:800;cursor:pointer;padding:8px 16px;border-radius:10px;font-family:inherit}
 .imp-restart:active{background:#F3E7EA;color:#800020}
-body.dark .imp-restart:active{background:#2A1016;color:#FF6B8A}
+body.dark .imp-restart:active{background:#262626;color:#FF6B8A}
 .imp-success{text-align:center;padding:40px 16px;margin:auto 0}
 .imp-success .ic{font-size:64px}
 .imp-success .tx{font-size:15px;font-weight:900;color:#10B981;margin-top:10px}
@@ -405,7 +412,7 @@ body.dark .imp-restart:active{background:#2A1016;color:#FF6B8A}
 .imp-fail h2{font-size:18px;font-weight:900;margin-top:10px}
 .imp-fail .st{font-size:12px;color:#9B8A90;margin:6px 0 16px}
 .imp-ans{background:#fff;border:1px solid #f0e8eb;border-radius:12px;padding:14px;margin:0 auto 14px;max-width:300px}
-body.dark .imp-ans{background:#1A0A0F;border-color:#2A1016}
+body.dark .imp-ans{background:#0E0E0E;border-color:#262626}
 .imp-ans .h{font-size:9px;color:#9B8A90;font-weight:900;letter-spacing:1px;margin-bottom:8px}
 .imp-ans .v{font-size:26px;font-weight:900;color:#800020;font-family:monospace;letter-spacing:3px}
 body.dark .imp-ans .v{color:#FF6B8A}
@@ -522,6 +529,7 @@ var T={so:{timer:'Timer',streaks:'Streaks',mixer:'Codad',tasks:'Hawlo',history:'
 var S={lang:'so',dark:false,view:'timer',mode:'25',customMin:30,catId:'general',total:25*60*1000,remaining:25*60*1000,running:false,ticker:null,endAt:0,streak:0,best:0,todaySec:0,lastStreakDate:null,lastTickAt:0,todayRemainderMs:0,rewardedToday:false,tasks:[],logs:[],sounds:{},masterVol:0.7,history:{},todayDate:null,motivIdx:0,taskFilter:'all',taskPomCount:1,showAddForm:false};
 SOUNDS.forEach(function(s){S.sounds[s.id]={on:false};});
 function t(k){return (T[S.lang]&&T[S.lang][k])||k;}
+function L(so,en){return S.lang==='so'?so:en;}
 function $(id){return document.getElementById(id);}
 function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -531,7 +539,7 @@ function saveData(){try{localStorage.setItem(DK,JSON.stringify({tasks:S.tasks,lo
 function loadProg(){try{var r=localStorage.getItem(PK);if(!r)return;var d=JSON.parse(r);if(Number.isFinite(d.streak))S.streak=d.streak;if(Number.isFinite(d.best))S.best=d.best;if(Number.isFinite(d.todaySec))S.todaySec=d.todaySec;if(typeof d.rewardedToday==='boolean')S.rewardedToday=d.rewardedToday;if(typeof d.todayDate==='string')S.todayDate=d.todayDate;if(typeof d.lastStreakDate==='string')S.lastStreakDate=d.lastStreakDate;if(d.history)S.history=d.history;}catch(e){}}
 function saveProg(){S.history[S.todayDate]=S.todaySec;try{localStorage.setItem(PK,JSON.stringify({streak:S.streak,best:S.best,todaySec:S.todaySec,rewardedToday:S.rewardedToday,todayDate:S.todayDate,lastStreakDate:S.lastStreakDate,history:S.history}));}catch(e){}}
 function initHist(){var today=dayKey();if(S.todayDate&&S.todayDate!==today){S.history[S.todayDate]=S.todaySec;var y=new Date();y.setDate(y.getDate()-1);if(S.lastStreakDate!==today&&S.lastStreakDate!==dayKey(y))S.streak=0;S.todaySec=S.history[today]||0;S.rewardedToday=S.lastStreakDate===today&&S.todaySec>=DAILY_GOAL_MIN*60;S.todayRemainderMs=0;}S.todayDate=today;}
-function renderTop(){var h='<div class="logo">🎯</div><div class="title">Laylis.</div><div class="spacer"></div><div class="badge" id="streakBadge">🔥 '+S.streak+'</div><button class="btn-ico" id="bLang">🌐</button><button class="btn-ico" id="bTheme">'+(S.dark?'☀️':'🌙')+'</button>';$('top').innerHTML=h;$('bLang').onclick=function(){S.lang=S.lang==='so'?'en':'so';render();};$('bTheme').onclick=function(){S.dark=!S.dark;document.body.classList.toggle('dark',S.dark);render();};}
+function renderTop(){var h='<div class="logo">🎯</div><div class="title">Laylis.</div><div class="spacer"></div><div class="badge" id="streakBadge">🔥 '+S.streak+'</div><button class="btn-ico" id="bLang">🌐</button><button class="btn-ico" id="bTheme">'+(S.dark?'☀️':'🌙')+'</button>';$('top').innerHTML=h;$('bLang').onclick=function(){S.lang=S.lang==='so'?'en':'so';render();};$('bTheme').onclick=function(){S.dark=!S.dark;document.body.classList.toggle('dark',S.dark);document.documentElement.classList.toggle('dark',S.dark);render();};}
 
 function renderNav(){
   var active=0;S.tasks.forEach(function(tk){if(!tk.done)active++;});
@@ -554,34 +562,34 @@ function renderNav(){
 
 function viewTimer(){var m=Math.floor(S.remaining/60000),s=Math.floor(S.remaining/1000)%60;var ts=m+':'+(s<10?'0'+s:s);var prog=S.total>0?(S.total-S.remaining)/S.total:0;var R=54,C=2*Math.PI*R,dash=C*prog;var todayMin=Math.floor(S.todaySec/60);var gp=Math.min(100,S.todaySec/(DAILY_GOAL_MIN*60)*100);var gd=S.todaySec>=DAILY_GOAL_MIN*60;var st=S.running?t('socda'):(S.remaining===0?t('dhammaaday'):t('diyaar'));var col=S.running?'#22C55E':'#FBBF24';var quotes=S.lang==='so'?['Diiraddu waa hadiyadda ugu weyn.','Waqtigaagu waa hantidaada.','Joogtee, waad gaari doontaa.']:['Focus is the greatest gift.','Your time is your wealth.','Keep going!'];var q=quotes[S.motivIdx%quotes.length];var h='<div class="motiv"><div class="q"><span class="e">✨ '+t('timer').toUpperCase()+'</span>"'+q+'"</div></div>';h+='<div class="card"><div style="text-align:center">';MODES.forEach(function(md){h+='<button class="chip'+(S.mode===md.id?' on':'')+'" data-mode="'+md.id+'">'+(S.lang==='so'?md.so:md.en)+'</button>';});h+='</div>';if(S.mode==='custom')h+='<input class="inp" id="custMin" type="number" min="1" max="180" value="'+S.customMin+'" style="margin-top:8px">';h+='<div style="text-align:center;margin-top:8px">';CATS.forEach(function(c){h+='<button class="chip'+(S.catId===c.id?' on':'')+'" data-cat="'+c.id+'">'+c[S.lang]+'</button>';});h+='</div>';h+='<div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="'+R+'"></circle><circle class="fg" cx="60" cy="60" r="'+R+'" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C-dash)+'"></circle></svg><div class="center"><div class="label">'+S.mode.toUpperCase()+'</div><div class="time">'+ts+'</div><div class="status-txt" style="color:'+col+'">● '+st+'</div></div></div>';h+='<div class="controls"><button class="round" id="bReset">🔄</button><button class="btn btn-p" id="bPlay" style="padding:10px 26px">'+(S.running?'⏸ '+t('jooji'):'▶ '+t('bilow'))+'</button><button class="round" id="bSkip">⏭</button></div>';h+='<div class="quick-wrap"><div class="quick-title">🎧 QUICK SOUNDS</div><div class="quick-row">';['gamma','ocean','rain'].forEach(function(id){var def=null;SOUNDS.forEach(function(x){if(x.id===id)def=x;});h+='<button class="quick'+(S.sounds[id].on?' on':'')+'" data-quick="'+id+'"><span>'+def.icon+'</span><span>'+def[S.lang]+'</span></button>';});h+='</div></div>';h+='<div class="daily-compact'+(gd?' done':'')+'" id="dailyCompact"><span class="dg-label">'+(gd?'✅':'🎯')+' '+(gd?t('goalDone'):t('yool'))+'</span><div class="progress" id="dailyProgress"><div style="width:'+gp+'%"></div></div><span class="dg-val">'+todayMin+'/'+DAILY_GOAL_MIN+'</span></div>';h+='</div>';return h;}
 function viewStreaks(){var levels=[{n:'STARTER',m:0,e:'🌱'},{n:'JOOGTEE',m:3,e:'🔥'},{n:'XIRFAD',m:7,e:'⚡'},{n:'GUULEYSTE',m:14,e:'💪'},{n:'GEESI',m:30,e:'🏆'},{n:'MASTER',m:60,e:'👑'},{n:'LEGEND',m:100,e:'🌟'},{n:'IMMORTAL',m:365,e:'💎'}];var ci=0;for(var i=0;i<levels.length;i++)if(S.streak>=levels[i].m)ci=i;var lv=levels[ci];var flame=S.streak>=365?'💎':S.streak>=100?'🌟':S.streak>=30?'🏆':S.streak>=7?'⚡':S.streak>=3?'🔥':'🌱';var h='<div class="hero"><div class="emoji-big">'+flame+'</div><div style="flex:1;min-width:0"><div class="lv">'+lv.n+'</div><div class="big">'+S.streak+'</div><div class="lbl">'+(S.lang==='so'?'maalmood':'days')+' · Best: '+S.best+'</div></div></div>';h+='<div class="card"><h3>🏆 LEVELS</h3>';levels.forEach(function(l,i){var done=S.streak>l.m&&i<ci;var cur=i===ci;var bg=done?'#E6F7EF':cur?'#FFF5F8':'#F9F9F9';var bd=done?'#10B981':cur?'#800020':'#eee';var stat=done?'✓':cur?'🔥':'🔒';h+='<div style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:'+bg+';border:1px solid '+bd+';border-radius:8px;margin-bottom:5px"><div style="font-size:16px;flex-shrink:0">'+l.e+'</div><div style="flex:1;min-width:0"><b style="font-size:11.5px">'+l.n+'</b><div style="font-size:9px;color:#9B8A90">'+l.m+' '+(S.lang==='so'?'maalmood':'days')+'</div></div><div style="font-size:14px;flex-shrink:0">'+stat+'</div></div>';});h+='</div>';var names=S.lang==='so'?['Ax','Is','Ta','Af','Kh','Ji','Sa']:['Su','Mo','Tu','We','Th','Fr','Sa'];h+='<div class="card"><h3>📅 THIS WEEK</h3><div class="grid7">';for(var k=6;k>=0;k--){var d=new Date();d.setDate(d.getDate()-k);var dn=names[d.getDay()];var isToday=k===0;var done=isToday&&S.todaySec>=DAILY_GOAL_MIN*60;h+='<div class="day'+(done?' on':'')+'" style="'+(isToday?'outline:2px solid #F59E0B':'')+'">'+dn+'<div class="d">'+(done?'🔥':'·')+'</div></div>';}h+='</div></div>';return h;}
-function viewMixer(){var h='<div class="motiv" style="font-style:normal"><div class="q"><span class="e">🎧 '+t('mixer').toUpperCase()+'</span>Isku dar codad si aad u hesho jawi deggan.</div></div>';h+='<div class="card"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:11px;flex-shrink:0">Master</b><input type="range" id="mV" min="0" max="100" value="'+Math.round(S.masterVol*100)+'" style="flex:1;min-width:0"><button class="btn" id="bStopAll" style="font-size:10px;padding:5px 10px">✕</button></div></div>';h+='<div class="card"><h3>🎵 SOUNDS</h3>';SOUNDS.forEach(function(def){var st=S.sounds[def.id];var desc=def.id==='gamma'?'40Hz focus':'';h+='<div class="row'+(st.on?' on':'')+'"><div style="font-size:20px;flex-shrink:0">'+def.icon+'</div><div style="flex:1;min-width:0"><b style="font-size:12px">'+def[S.lang]+'</b>'+(desc?'<div style="font-size:9px;color:#9B8A90">'+desc+'</div>':'')+'</div><button type="button" class="tog'+(st.on?' on':'')+'" data-snd="'+def.id+'"></button></div>';});h+='</div>';return h;}
+function viewMixer(){var h='<div class="motiv" style="font-style:normal"><div class="q"><span class="e">🎧 '+t('mixer').toUpperCase()+'</span>'+L('Isku dar codad si aad u hesho jawi deggan.','Mix sounds to create a calm atmosphere.')+'</div></div>';h+='<div class="card"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:11px;flex-shrink:0">Master</b><input type="range" id="mV" min="0" max="100" value="'+Math.round(S.masterVol*100)+'" style="flex:1;min-width:0"><button class="btn" id="bStopAll" style="font-size:10px;padding:5px 10px">✕</button></div></div>';h+='<div class="card"><h3>🎵 SOUNDS</h3>';SOUNDS.forEach(function(def){var st=S.sounds[def.id];var desc=def.id==='gamma'?'40Hz focus':'';h+='<div class="row'+(st.on?' on':'')+'"><div style="font-size:20px;flex-shrink:0">'+def.icon+'</div><div style="flex:1;min-width:0"><b style="font-size:12px">'+def[S.lang]+'</b>'+(desc?'<div style="font-size:9px;color:#9B8A90">'+desc+'</div>':'')+'</div><button type="button" class="tog'+(st.on?' on':'')+'" data-snd="'+def.id+'"></button></div>';});h+='</div>';return h;}
 function viewTasks(){var all=S.tasks.length,done=0,active=0;S.tasks.forEach(function(tk){if(tk.done)done++;else active++;});var pct=all>0?Math.round(done/all*100):0;var filtered=S.tasks.filter(function(tk){if(S.taskFilter==='active')return !tk.done;if(S.taskFilter==='done')return tk.done;return true;});var h='';h+='<div class="tk-hero"><h2>✅ '+t('todayTasks')+'</h2><p>'+(all>0?done+'/'+all+' '+(S.lang==='so'?'la dhammeeyay':'completed'):t('noTasksD'))+'</p><div class="tk-stats"><div class="tk-stat"><b>'+all+'</b><span>'+(S.lang==='so'?'DHAMMAAN':'TOTAL')+'</span></div><div class="tk-stat"><b>'+active+'</b><span>'+(S.lang==='so'?'FIRFIRCOON':'ACTIVE')+'</span></div><div class="tk-stat"><b>'+pct+'%</b><span>'+(S.lang==='so'?'GUUSHA':'DONE')+'</span></div></div></div>';if(all>0&&done===all)h+='<div class="tk-celebrate"><b>'+t('allDone')+'</b><span>'+t('allDoneD')+'</span></div>';if(all>0){h+='<div class="tk-filters"><button class="tk-filter'+(S.taskFilter==='all'?' active':'')+'" data-f="all">'+t('filterAll')+' ('+all+')</button><button class="tk-filter'+(S.taskFilter==='active'?' active':'')+'" data-f="active">'+t('filterActive')+' ('+active+')</button><button class="tk-filter'+(S.taskFilter==='done'?' active':'')+'" data-f="done">'+t('filterDone')+' ('+done+')</button></div>';}if(S.showAddForm){h+='<div class="tk-add"><input class="inp" id="taskN" placeholder="'+(S.lang==='so'?'Tusaale: Akhri cutub 3aad...':'Example: Read chapter 3...')+'" style="font-weight:bold"><div style="display:flex;gap:6px;margin-top:8px"><select class="inp" id="taskC" style="flex:1">';CATS.forEach(function(c){h+='<option value="'+c.id+'">'+c.icon+' '+c[S.lang]+'</option>';});h+='</select></div><div class="tk-pom-row" style="justify-content:space-between"><div class="pom-step"><button id="pomMinus">−</button><span id="pomVal">'+S.taskPomCount+'</span><button id="pomPlus">+</button><span style="font-size:9px;color:#9B8A90;margin-left:3px">🍅</span></div><button class="btn btn-p" id="bAdd" style="padding:9px 16px">➕ '+t('kuDar')+'</button><button class="btn" id="bCancel" style="padding:9px 14px">✕</button></div></div>';}if(filtered.length===0&&all===0)h+='<div class="tk-empty"><div class="big">📝</div><h4>'+t('noTasks')+'</h4><p>'+t('noTasksD')+'</p></div>';else if(filtered.length===0)h+='<div class="tk-empty"><div class="big">🔍</div><h4>'+(S.taskFilter==='active'?(S.lang==='so'?'Ma jiraan hawl firfircoon':'No active tasks'):S.lang==='so'?'Ma jiraan hawl dhammeysan':'No completed tasks')+'</h4></div>';else filtered.forEach(function(tk){var cat=null;CATS.forEach(function(c){if(c.id===tk.catId)cat=c;});if(!cat)cat=CATS[0];var filled=Math.min(tk.done_count||0,tk.poms);var poms='';for(var p=0;p<tk.poms;p++)poms+='<div class="tk-pom'+(p<filled?' filled':'')+'"></div>';h+='<div class="tk-card cat-'+tk.catId+(tk.done?' done':'')+'"><button class="tk-check'+(tk.done?' on':'')+'" data-tog="'+tk.id+'">✓</button><div class="tk-body"><div class="tk-name'+(tk.done?' done':'')+'">'+esc(tk.name)+'</div><div class="tk-meta"><span class="tk-cat tk-cat-'+tk.catId+'">'+cat.icon+' '+cat[S.lang]+'</span></div><div class="tk-poms">'+poms+'<span class="tk-pom-count">'+filled+'/'+tk.poms+'</span></div></div><div class="tk-actions"><button class="tk-act" data-focus="'+tk.id+'">🎯</button><button class="tk-act del" data-del="'+tk.id+'">🗑️</button></div></div>';});h+='<button class="tk-fab" id="bFab">'+(S.showAddForm?'✕':'＋')+'</button>';return h;}
 function viewHistory(){var names=S.lang==='so'?['Ax','Is','Ta','Af','Kh','Ji','Sa']:['Su','Mo','Tu','We','Th','Fr','Sa'];var todayMin=Math.floor(S.todaySec/60);var week=[],weekTotal=0,maxV=10;for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=dayKey(d);var secs=(i===0)?S.todaySec:(S.history[k]||0);var mins=Math.floor(secs/60);week.push({label:names[d.getDay()],min:mins,today:i===0});weekTotal+=mins;if(mins>maxV)maxV=mins;}var msg=t('hsMsgNew');if(todayMin>=120)msg=t('hsMsgLegend');else if(todayMin>=90)msg=t('hsMsgAmazing');else if(todayMin>=60)msg=t('hsMsgGreat');else if(todayMin>=20)msg=t('hsMsgGood');var h='';h+='<div class="hs-hero"><div class="hs-hero-top"><div class="ic">📊</div><div style="min-width:0"><h2>'+t('hsTitle')+'</h2><p>'+t('hsSub')+'</p></div></div><div class="hs-big-num">'+todayMin+'<small>min</small></div><div class="hs-hero-msg">'+msg+'</div></div>';h+='<div class="hs-stats"><div class="hs-stat" style="--c:#800020"><div class="ic">⏱️</div><b>'+S.logs.length+'</b><span>'+t('hsSessions')+'</span></div><div class="hs-stat" style="--c:#F59E0B"><div class="ic">🔥</div><b>'+S.streak+'</b><span>'+t('hsStreak')+'</span></div><div class="hs-stat" style="--c:#10B981"><div class="ic">🏆</div><b>'+S.best+'</b><span>'+t('hsBest')+'</span></div></div>';h+='<div class="hs-chart"><div class="hs-chart-head"><h3>📅 '+t('hsWeek')+'</h3><span class="sum">'+weekTotal+' min</span></div><div class="hs-bars">';for(var j=0;j<week.length;j++){var w=week[j];var pct=maxV>0?(w.min/maxV*100):0;if(pct<4)pct=4;var cls='hs-bar'+(w.today?' today':'')+(w.min===0?' empty':'');h+='<div class="hs-bar-col"><div class="hs-bar-v">'+w.min+'</div><div class="'+cls+'" style="height:'+pct+'%"></div><div class="hs-bar-l">'+w.label+'</div></div>';}h+='</div></div>';var ach=[{ic:'🎯',n:(S.lang==='so'?'Bilow':'First'),on:S.logs.length>=1||todayMin>0},{ic:'📚',n:(S.lang==='so'?'10 Fadhi':'10 Ses'),on:S.logs.length>=10},{ic:'💯',n:(S.lang==='so'?'50 Fadhi':'50 Ses'),on:S.logs.length>=50},{ic:'🔥',n:(S.lang==='so'?'3 Maalmo':'3 Days'),on:S.streak>=3},{ic:'⚡',n:(S.lang==='so'?'7 Maalmo':'7 Days'),on:S.streak>=7},{ic:'🏆',n:(S.lang==='so'?'30 Maalmo':'30 Days'),on:S.streak>=30},{ic:'⏰',n:(S.lang==='so'?'1 Saac':'1 Hour'),on:todayMin>=60||weekTotal>=60},{ic:'🌟',n:(S.lang==='so'?'Halyeey':'Legend'),on:S.best>=100}];h+='<div class="hs-ach"><div class="hs-chart-head"><h3>🏅 '+t('hsAch')+'</h3><span class="sum">'+ach.filter(function(a){return a.on;}).length+'/'+ach.length+'</span></div><div class="hs-ach-grid">';ach.forEach(function(a){h+='<div class="hs-badge'+(a.on?' on':' locked')+'"><div class="bic">'+a.ic+'</div><div class="bn">'+a.n+'</div></div>';});h+='</div></div>';if(S.logs.length>0){h+='<div class="card"><h3>🕐 '+(S.lang==='so'?'Fadhiyadii u dambeeyay':'Recent sessions')+'</h3>';S.logs.slice(0,5).forEach(function(l){var d=new Date(l.date||Date.now());var dt=d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');h+='<div class="row"><div style="font-size:16px">⏱️</div><div style="flex:1;min-width:0"><b style="font-size:11px">'+(l.name||'Session')+'</b><div style="font-size:9px;color:#9B8A90">'+dt+'</div></div><b style="color:#800020;font-size:12px">'+l.min+'m</b></div>';});h+='</div>';}h+='<div class="hs-about"><div class="hs-about-hero"><div class="logo-big">🎯</div><h2>Ku Saabsan Laylis</h2><div class="tagline">🎯 Diiradda saar. Joogtee. Horumar.</div></div>';h+='<p class="hs-p"><strong>Laylis</strong> waa app focus iyo productivity ah oo loogu talagalay inuu kaa caawiyo inaad diiradda saarto hawsha aad qabanayso, waqtigaaga si wanaagsan u maamusho, oo aad dhisto caadooyin joogto ah.</p>';h+='<p class="hs-p">Laylis wuxuu isku daraa <em>Focus Timer, Streaks iyo tracking</em> si uu kuu dhiirrigeliyo inaad maalin kasta wax qabato oo aad joogteyso horumarkaaga.</p>';h+='<div class="hs-sec"><div class="ic">🔥</div><h4>Streak System</h4></div>';h+='<p class="hs-p">Mid ka mid ah waxyaabaha muhiimka ah ee Laylis waa <strong>Streak</strong>. Markaad si joogto ah u isticmaasho Laylis oo aad dhammayso sessions-kaaga focus-ka, waxaad dhisanaysaa streak-gaaga.</p>';h+='<p class="hs-p">Maalin kasta oo aad dadaasho → <strong>Streak-gaagu wuu sii kordhaa. 🔥</strong></p>';h+='<div class="hs-sec"><div class="ic">⏱️</div><h4>Focus</h4></div>';h+='<p class="hs-p">Laylis wuxuu kuu oggolaanayaa inaad waqti gaar ah u qoondeyso hawsha aad rabto inaad diiradda saarto.</p>';h+='<div class="hs-sec"><div class="ic">📈</div><h4>La Soco Horumarkaaga</h4></div>';h+='<ul class="hs-list"><li><span class="bi">🔥</span><span>Streak-gaaga</span></li><li><span class="bi">⏱️</span><span>Waqtiga aad focus-ka ku bixisay</span></li><li><span class="bi">🎯</span><span>Sessions-ka aad dhammaysay</span></li><li><span class="bi">📅</span><span>Maalmaha aad joogteysay</span></li><li><span class="bi">📊</span><span>Horumarkaaga guud</span></li></ul>';h+='<div class="hs-sec"><div class="ic">🚀</div><h4>Himiladeena</h4></div>';h+='<div class="hs-highlight"><div class="hl-title">🎯 HADAFKAYAGA</div><div class="hl-text">Himiladeenu waa inaan Laylis ka dhigno app fudud, qurux badan oo qof walba ka caawiya inuu dhiso <strong>focus, joogteyn iyo caadooyin wanaagsan</strong>.</div></div>';h+='<div class="hs-brand-footer"><div class="bf-name">Laylis</div><div class="bf-tag">Focus. Build your streak. Keep going. 🔥</div></div>';h+='<div class="hs-contact-title">📞 NALA SOO XIRIIR</div>';h+='<div class="hs-contact"><a class="hs-contact-item" href="mailto:laylisapp@gmail.com"><div class="ci">✉️</div><div class="cb"><div class="cl">Email</div><div class="cv">laylisapp@gmail.com</div></div><div class="ca">›</div></a><a class="hs-contact-item" href="tel:0905293254"><div class="ci">📱</div><div class="cb"><div class="cl">Telefoon</div><div class="cv">0905293254</div></div><div class="ca">›</div></a></div>';h+='<div class="hs-copyright"><a href="privacy.html" style="color:inherit">Privacy Policy</a><br>© 2026 Laylis — Dhammaan xuquuqda way dhowran yihiin.</div>';h+='</div>';h+='<button class="hs-clear" id="bClearHis">🗑️ '+t('hsClear')+'</button>';return h;}
 
 function viewAdag(){
   var impDone=false;try{impDone=localStorage.getItem('laylis.impDone')==='1';}catch(e){}
-  var h='<div class="adag-hero"><h2>⚡ Ciyaaraha Adag</h2><p>Labada ciyaarood ee ugu adag — Number Chain (10 su\'aalood, 15s) iyo Ciyaar Adag (10 heerar Impossible).</p></div>';
+  var h='<div class="adag-hero"><h2>⚡ '+L('Ciyaaraha Adag','Brain Games')+'</h2><p>'+L('Labada ciyaarood ee ugu adag — Number Chain (10 su\'aalood, 15s) iyo Ciyaar Adag (10 heerar Impossible).','The two hardest games — Number Chain (10 questions, 15s) and Impossible (10 levels).')+'</p></div>';
   h+='<button class="adag-card" data-game="numberchain">';
   h+='<div class="ic">🔀</div>';
-  h+='<div><div class="nm">Number Chain</div><div class="ds">Xasuus lambarka bilowga ah iyo calaamadaha + / −. 10 su\'aalood, 15 ilbiriqsi xaddidan heer kasta.</div><div class="tags"><span class="adag-tag gold">10 Su\'aalood</span><span class="adag-tag gold">15s Heer kasta</span></div></div>';
+  h+='<div><div class="nm">Number Chain</div><div class="ds">'+L('Xasuus lambarka bilowga ah iyo calaamadaha + / −. 10 su\'aalood, 15 ilbiriqsi xaddidan heer kasta.','Remember the starting number and follow the + / − steps. 10 questions, 15 seconds per round.')+'</div><div class="tags"><span class="adag-tag gold">'+L('10 Su\'aalood','10 Questions')+'</span><span class="adag-tag gold">'+L('15s Heer kasta','15s per round')+'</span></div></div>';
   h+='</button>';
   h+='<button class="adag-card" data-game="impossible">';
   h+='<div class="ic">☠️</div>';
-  h+='<div><div class="nm">Ciyaar Adag (Impossible)</div><div class="ds">10 heerar oo xasuus ah. Lambar kasta oo kordha, waqtiga yaraana. Hal khalad waa dhammaad.</div><div class="tags"><span class="adag-tag red">10 Heerar</span><span class="adag-tag red">Impossible</span>'+(impDone?'<span class="adag-tag gold" style="background:#D1FAE5;color:#065F46">✅ Completed</span>':'')+'</div></div>';
+  h+='<div><div class="nm">'+L('Ciyaar Adag (Impossible)','Impossible')+'</div><div class="ds">'+L('10 heerar oo xasuus ah. Lambar kasta oo kordha, waqtiga yaraana. Hal khalad waa dhammaad.','10 memory levels. The numbers get longer and the time gets shorter. One mistake and it\'s over.')+'</div><div class="tags"><span class="adag-tag red">'+L('10 Heerar','10 Levels')+'</span><span class="adag-tag red">Impossible</span>'+(impDone?'<span class="adag-tag gold" style="background:#D1FAE5;color:#065F46">✅ Completed</span>':'')+'</div></div>';
   h+='</button>';
   return h;
 }
 
 var MGGames={
   numberchain:{icon:'🔀',name:'Number Chain',desc:"10 su'aalood · 15s heer kasta",init:mgNumberChain,themedGame:true},
-  impossible:{icon:'☠️',name:'Ciyaar Adag',desc:'10 heerar · Impossible',init:mgImpossible,themedGame:true}
+  impossible:{icon:'☠️',name:'Ciyaar Adag',nameEn:'Impossible',desc:'10 heerar · Impossible',init:mgImpossible,themedGame:true}
 };
 var mgCleanup=null;
 function mgSetScore(txt){var e=$('mgScore');if(e)e.textContent=txt||'';}
 function mgOpen(key){
   var g=MGGames[key];if(!g)return;
   if(mgCleanup){try{mgCleanup();}catch(e){}mgCleanup=null;}
-  $('mgTitle').textContent=g.name;
+  $('mgTitle').textContent=L(g.name,g.nameEn||g.name);
   mgSetScore('');
   var body=$('mgBody');body.innerHTML='';body.scrollTop=0;
   var scr=$('mgScreen');
@@ -614,7 +622,7 @@ function mgNumberChain(parent){
       '<div style="text-align:right"><div class="nc-stat-lbl">SCORE</div><div class="nc-stat-val gold" id="ncStatScore">0</div></div>'+
     '</div>'+
     '<div class="nc-rt-wrap">'+
-      '<div class="nc-rt-top"><span>⏱ Waqti</span><b id="ncTimerVal">15s</b></div>'+
+      '<div class="nc-rt-top"><span>⏱ '+L('Waqti','Time')+'</span><b id="ncTimerVal">15s</b></div>'+
       '<div class="nc-rt-bar"><div id="ncTimerBar"></div></div>'+
     '</div>'+
     '<div class="nc-stage" id="ncStage"></div>'+
@@ -732,7 +740,7 @@ function mgNumberChain(parent){
       '<div class="nc-ans">'+
         '<div class="nc-prog"><div style="width:'+((C.round-1)/TOTAL_ROUNDS*100)+'%"></div></div>'+
         '<div class="nc-chain-pill">'+chain+'</div>'+
-        '<div class="nc-q-title">'+(timedOut?'⏱ Waqtigii dhamaaday!':'What is the final answer?')+'</div>'+
+        '<div class="nc-q-title">'+(timedOut?L('⏱ Waqtigii dhamaaday!','⏱ Time\'s up!'):'What is the final answer?')+'</div>'+
         '<div class="nc-opts">'+opts+'</div>'+
       '</div>';
     var btns=stageEl.querySelectorAll('.nc-opt');
@@ -766,11 +774,11 @@ function mgNumberChain(parent){
     clearAll();stopTimer();C.phase='result';
     var pct=Math.round(C.score/TOTAL_ROUNDS*100);
     var ic=pct>=80?'🏆':pct>=60?'🌟':pct>=40?'👍':'💪';
-    var msg=pct>=80?'Aad baad u fiican tahay!':pct>=60?'Shaqo fiican!':pct>=40?'Sii wad — waad samayn kartaa!':'Isku day mar kale!';
+    var msg=pct>=80?L('Aad baad u fiican tahay!','Excellent!'):pct>=60?L('Shaqo fiican!','Good job!'):pct>=40?L('Sii wad — waad samayn kartaa!','Keep going — you can do it!'):L('Isku day mar kale!','Try again!');
     stageEl.innerHTML=
       '<div class="nc-res">'+
         '<div class="ic">'+ic+'</div>'+
-        '<div class="tt">Dhammaaday!</div>'+
+        '<div class="tt">'+L('Dhammaaday!','Finished!')+'</div>'+
         '<div class="sc">'+C.score+' / '+TOTAL_ROUNDS+'</div>'+
         '<div class="sb">'+msg+'</div>'+
       '</div>';
@@ -793,18 +801,18 @@ function mgImpossible(parent){
   parent.appendChild(root);
   function showIntro(){
     clearAll();
-    mgSetScore('10 heerar');
+    mgSetScore(L('10 heerar','10 levels'));
     var h='<div class="imp-intro">';
     h+='<div class="imp-ic">☠️</div>';
-    h+='<div class="imp-title">CIYAAR ADAG</div>';
+    h+='<div class="imp-title">'+L('CIYAAR ADAG','THE HARD GAME')+'</div>';
     h+='<div class="imp-badge">IMPOSSIBLE</div>';
-    h+='<p class="imp-ds">10 heerar oo xasuus ah. Lambar kasta oo kordha, waqtiga yaraana. <b>99.9% dadka way ku fashilaan.</b></p>';
-    h+='<div class="imp-stages"><div class="h">HEERARKA</div>';
+    h+='<p class="imp-ds">'+L('10 heerar oo xasuus ah. Lambar kasta oo kordha, waqtiga yaraana. <b>99.9% dadka way ku fashilaan.</b>','10 memory levels. The numbers get longer and the time gets shorter. <b>99.9% of people fail.</b>')+'</p>';
+    h+='<div class="imp-stages"><div class="h">'+L('HEERARKA','LEVELS')+'</div>';
     STAGES.forEach(function(st,idx){
-      h+='<div class="r"><span class="lv">Heerka '+(idx+1)+'</span><span>'+st.len+' lambar · '+(st.time/1000).toFixed(1)+'s</span></div>';
+      h+='<div class="r"><span class="lv">'+L('Heerka ','Level ')+(idx+1)+'</span><span>'+st.len+L(' lambar · ',' digits · ')+(st.time/1000).toFixed(1)+'s</span></div>';
     });
     h+='</div>';
-    h+='<button class="maroon-btn" id="iStart">▶ Bilow</button>';
+    h+='<button class="maroon-btn" id="iStart">▶ '+L('Bilow','Start')+'</button>';
     h+='</div>';
     root.innerHTML=h;
     root.querySelector('#iStart').onclick=function(){I.stage=0;showStage();};
@@ -815,10 +823,10 @@ function mgImpossible(parent){
     var st=STAGES[I.stage];
     var code='';
     for(var i=0;i<st.len;i++)code+=Math.floor(Math.random()*10);
-    mgSetScore('Heerka '+(I.stage+1)+'/'+STAGES.length);
+    mgSetScore(L('Heerka ','Level ')+(I.stage+1)+'/'+STAGES.length);
     var h='<div class="imp-prog"><div style="width:'+(I.stage/STAGES.length*100)+'%"></div></div>';
-    h+='<div class="imp-lbl">☠️ HEERKA '+(I.stage+1)+' / '+STAGES.length+'</div>';
-    h+='<div class="imp-prompt">XASUUS '+st.len+' LAMBAR — '+(st.time/1000).toFixed(1)+'s</div>';
+    h+='<div class="imp-lbl">☠️ '+L('HEERKA ','LEVEL ')+(I.stage+1)+' / '+STAGES.length+'</div>';
+    h+='<div class="imp-prompt">'+L('XASUUS ','MEMORIZE ')+st.len+L(' LAMBAR — ',' DIGITS — ')+(st.time/1000).toFixed(1)+'s</div>';
     h+='<div class="imp-code">'+code.split('').join(' ')+'</div>';
     h+='<div class="imp-timer"><div id="iTimerBar"></div></div>';
     h+='<div class="imp-foot"><button class="imp-restart" id="iRestart">🔄 Restart</button></div>';
@@ -832,13 +840,13 @@ function mgImpossible(parent){
   }
   function showInput(code,st){
     var h='<div class="imp-prog"><div style="width:'+(I.stage/STAGES.length*100)+'%"></div></div>';
-    h+='<div class="imp-lbl">☠️ HEERKA '+(I.stage+1)+' / '+STAGES.length+'</div>';
-    h+='<div class="imp-prompt">GALI '+st.len+' LAMBAR</div>';
+    h+='<div class="imp-lbl">☠️ '+L('HEERKA ','LEVEL ')+(I.stage+1)+' / '+STAGES.length+'</div>';
+    h+='<div class="imp-prompt">'+L('GALI ','ENTER ')+st.len+L(' LAMBAR',' DIGITS')+'</div>';
     h+='<div class="imp-input" id="iInput">&nbsp;</div>';
     h+='<div class="imp-keypad">';
     for(var i=0;i<10;i++)h+='<button class="imp-key" data-c="'+i+'">'+i+'</button>';
     h+='</div>';
-    h+='<button class="imp-clear" id="iClearBtn">↺ Tirtir</button>';
+    h+='<button class="imp-clear" id="iClearBtn">↺ '+L('Tirtir','Clear')+'</button>';
     h+='<div class="imp-foot"><button class="imp-restart" id="iRestart">🔄 Restart</button></div>';
     root.innerHTML=h;
     var input=[];
@@ -857,7 +865,7 @@ function mgImpossible(parent){
       var userCode=input.join('');
       if(userCode===code){
         I.stage++;
-        root.innerHTML='<div class="imp-success"><div class="ic">✅</div><div class="tx">SAX! Heerka xiga...</div></div>';
+        root.innerHTML='<div class="imp-success"><div class="ic">✅</div><div class="tx">'+L('SAX! Heerka xiga...','CORRECT! Next level...')+'</div></div>';
         wait(showStage,1000);
       }else{
         showFail(I.stage,STAGES.length,code,userCode);
@@ -885,14 +893,14 @@ function mgImpossible(parent){
   }
   function showFail(stageIdx,totalStages,correctAns,userAns){
     clearAll();
-    mgSetScore('Heerka '+(stageIdx+1)+'/'+totalStages);
+    mgSetScore(L('Heerka ','Level ')+(stageIdx+1)+'/'+totalStages);
     var h='<div class="imp-fail">';
     h+='<div class="ic">❌</div>';
-    h+='<h2>WAAD KU FASHILANTAY!</h2>';
-    h+='<div class="st">Heerka: '+(stageIdx+1)+' / '+totalStages+'</div>';
-    h+='<div class="imp-ans"><div class="h">JAWAABTA SAXDA</div><div class="v">'+correctAns.split('').join(' ')+'</div></div>';
-    h+='<div class="imp-note"><div class="t">🎯 CIYAAR AAD U ADAG</div><div class="b">Kuwaan oo dhan way ku fashilaan. Haddii aad gaartay heerkan, waad ku fiicantahay!</div></div>';
-    h+='<button class="maroon-btn" id="iRetry" style="padding:12px 24px;font-size:13px">🔄 Isku day mar kale</button>';
+    h+='<h2>'+L('WAAD KU FASHILANTAY!','YOU FAILED!')+'</h2>';
+    h+='<div class="st">'+L('Heerka: ','Level: ')+(stageIdx+1)+' / '+totalStages+'</div>';
+    h+='<div class="imp-ans"><div class="h">'+L('JAWAABTA SAXDA','CORRECT ANSWER')+'</div><div class="v">'+correctAns.split('').join(' ')+'</div></div>';
+    h+='<div class="imp-note"><div class="t">🎯 '+L('CIYAAR AAD U ADAG','A VERY HARD GAME')+'</div><div class="b">'+L('Kuwaan oo dhan way ku fashilaan. Haddii aad gaartay heerkan, waad ku fiicantahay!','Almost everyone fails. If you reached this level, you did great!')+'</div></div>';
+    h+='<button class="maroon-btn" id="iRetry" style="padding:12px 24px;font-size:13px">🔄 '+L('Isku day mar kale','Try again')+'</button>';
     h+='</div>';
     root.innerHTML=h;
     root.querySelector('#iRetry').onclick=function(){I.stage=0;showStage();};
@@ -904,8 +912,8 @@ function mgImpossible(parent){
     var h='<div class="imp-win">';
     h+='<div class="ic">✅</div>';
     h+='<h2 style="color:#10B981;letter-spacing:2px">COMPLETED</h2>';
-    h+='<div class="sub">10 / 10 — Ciyaar Adag</div>';
-    h+='<button class="maroon-btn" id="iReplay">🔄 Dib u ciyaar</button>';
+    h+='<div class="sub">10 / 10 — '+L('Ciyaar Adag','Impossible')+'</div>';
+    h+='<button class="maroon-btn" id="iReplay">🔄 '+L('Dib u ciyaar','Play again')+'</button>';
     h+='</div>';
     root.innerHTML=h;
     root.querySelector('#iReplay').onclick=function(){I.stage=0;showIntro();};

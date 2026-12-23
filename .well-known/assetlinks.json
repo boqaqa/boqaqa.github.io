@@ -1,8 +1,11 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.laylis.app",
-        "sha256_cert_fingerprints": ["95:8B:29:87:9B:3A:8A:63:C4:BF:76:74:98:50:22:41:65:F9:03:E2:41:9E:1F:84:BB:FE:5F:B2:26:81:05:B0"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.laylis.app",
+    "sha256_cert_fingerprints": [
+      "B4:93:31:6A:03:3B:93:0A:BB:B4:48:69:DF:9B:BC:8A:C4:95:0E:E9:AD:07:83:98:35:B6:AF:65:F9:7D:48:D9",
+      "95:8B:29:87:9B:3A:8A:63:C4:BF:76:74:98:50:22:41:65:F9:03:E2:41:9E:1F:84:BB:FE:5F:B2:26:81:05:B0"
+    ]
+  }
+}]
