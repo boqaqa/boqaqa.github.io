@@ -675,8 +675,7 @@ function grImage(game,name,score,ms,rank){
       put(score+' / 10',820,190,'#FFFFFF');
       put(game==='impossible'?L('Heerar la dhammeeyay','Levels completed'):L('Jawaabo sax ah','Correct answers'),950,42,'#FCE7EC',700);
       put((rank?L('Kaalinta: ','Rank: ')+grMedal(rank)+'   ':'')+'⏱ '+grTime(ms)+'   📅 '+grDate(Date.now()),1040,44,'#FFFFFF',700);
-      put(L('Ma iga badin kartaa?','Can you beat me?'),1160,54,'#FBBF24');
-      put(location.host,1245,36,'#FCE7EC',700);
+      put(L('Ma iga badin kartaa?','Can you beat me?'),1185,60,'#FBBF24');
       c.toBlob(done,'image/png');
     }catch(e){done(null);}
   });
@@ -686,7 +685,7 @@ function grShare(game,name,score,ms,blob,btn){
   var text='🏆 '+(name?name+' — ':'')+grGameName(game)+': '+score+'/10 · ⏱ '+grTime(ms)+'\n'+L('Ma iga badin kartaa?','Can you beat me?')+'\n'+location.origin+location.pathname;
   var file=null;
   try{if(blob)file=new File([blob],'laylis-natiijo.png',{type:'image/png'});}catch(e){}
-  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:text}).catch(function(){});return;}
+  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){});return;}
   if(blob){
     var a=document.createElement('a'),u=URL.createObjectURL(blob);
     a.href=u;a.download='laylis-natiijo.png';document.body.appendChild(a);a.click();a.remove();
