@@ -376,6 +376,25 @@ body.dark .imp-stages .r{border-color:#262626}
 .imp-stages .r:last-child{border-bottom:none}
 .imp-stages .r .lv{color:#800020}
 body.dark .imp-stages .r .lv{color:#FF6B8A}
+.gr-box{background:#fff;border:1px solid #f0e8eb;border-radius:14px;padding:14px;margin:0 auto 16px;max-width:300px;text-align:center}
+body.dark .gr-box{background:#0E0E0E;border-color:#262626}
+.gr-hd{font-size:16px;font-weight:900;color:#800020;line-height:1.3;overflow-wrap:anywhere}
+body.dark .gr-hd{color:#FF6B8A}
+.gr-meta{font-size:12px;color:#9B8A90;font-weight:700;margin-top:6px;line-height:1.5}
+.gr-rank{font-size:13px;font-weight:900;margin-top:6px}
+.gr-box .inp{margin-top:10px;text-align:center}
+.gr-btns{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.gr-btns .btn{padding:11px 18px;font-size:13px}
+.nc-res .gr-box{margin-top:16px}
+.gr-row{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid #f0e8eb;font-size:12px}
+body.dark .gr-row{border-color:#262626}
+.gr-row .rk{width:26px;flex-shrink:0;text-align:center;font-weight:900}
+.gr-row .who{flex:1;min-width:0}
+.gr-row .who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-row .who span{font-size:10px;color:#9B8A90}
+.gr-row .pt{font-weight:900;color:#800020;flex-shrink:0}
+body.dark .gr-row .pt{color:#FF6B8A}
+.gr-empty{font-size:11.5px;color:#9B8A90;line-height:1.45}
 .maroon-btn{display:block;margin:0 auto;padding:14px 32px;border-radius:14px;border:none;background:#800020;color:#fff;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;transition:transform .15s ease}
 body.dark .maroon-btn{background:#B3244A}
 .maroon-btn:active{transform:scale(.96)}
@@ -577,6 +596,7 @@ function viewAdag(){
   h+='<div class="ic">☠️</div>';
   h+='<div><div class="nm">'+L('Ciyaar Adag (Impossible)','Impossible')+'</div><div class="ds">'+L('10 heerar oo xasuus ah. Lambar kasta oo kordha, waqtiga yaraana. Hal khalad waa dhammaad.','10 memory levels. The numbers get longer and the time gets shorter. One mistake and it\'s over.')+'</div><div class="tags"><span class="adag-tag red">'+L('10 Heerar','10 Levels')+'</span><span class="adag-tag red">Impossible</span>'+(impDone?'<span class="adag-tag gold" style="background:#D1FAE5;color:#065F46">✅ Completed</span>':'')+'</div></div>';
   h+='</button>';
+  h+=grBoards();
   return h;
 }
 
@@ -602,8 +622,86 @@ function mgClose(){
   var scr=$('mgScreen');
   scr.classList.remove('open');
   scr.classList.remove('themed-game');
+  if(S.view==='adag')renderMain();
 }
 $('mgBack').onclick=mgClose;
+
+/* Game results: names and top 10 lists, stored on this device only */
+var SK='laylis.scores',NK='laylis.playerName',TOP_N=10;
+function grLoad(){
+  var out={numberchain:[],impossible:[]},d=null;
+  try{d=JSON.parse(localStorage.getItem(SK));}catch(e){}
+  if(d)Object.keys(out).forEach(function(k){
+    if(Array.isArray(d[k]))out[k]=d[k].filter(function(r){return r&&typeof r.name==='string'&&Number.isFinite(r.score)&&Number.isFinite(r.ms)&&Number.isFinite(r.at);});
+  });
+  return out;
+}
+/* Rank the result would take (1 = best), or 0 if it misses the top 10 */
+function grRank(game,score,ms){
+  if(score<=0)return 0;
+  var better=grLoad()[game].filter(function(r){return r.score>score||(r.score===score&&r.ms<=ms);}).length;
+  return better<TOP_N?better+1:0;
+}
+function grSave(game,name,score,ms){
+  var rank=grRank(game,score,ms),all=grLoad();
+  if(!rank)return false;
+  all[game].splice(rank-1,0,{name:name,score:score,ms:ms,at:Date.now()});
+  all[game]=all[game].slice(0,TOP_N);
+  try{localStorage.setItem(SK,JSON.stringify(all));localStorage.setItem(NK,name);return true;}catch(e){return false;}
+}
+function grTime(ms){var s=Math.round(ms/1000),r=s%60;return Math.floor(s/60)+':'+(r<10?'0'+r:r);}
+function grDate(at){var d=new Date(at);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();}
+function grMedal(rank){return rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;}
+function grGameName(game){var g=MGGames[game];return L(g.name,g.nameEn||g.name);}
+function grShare(game,name,score,ms,btn){
+  var text='🏆 '+(name?name+' — ':'')+grGameName(game)+': '+score+'/10 · ⏱ '+grTime(ms)+'\n'+L('Ma iga badin kartaa?','Can you beat me?');
+  var url=location.origin+location.pathname;
+  if(navigator.share){navigator.share({text:text,url:url}).catch(function(){});return;}
+  function done(ok){btn.textContent=ok?L('✓ Waa la koobiyeeyay','✓ Copied'):L('Lama wadaagi karo','Cannot share');}
+  if(navigator.clipboard)navigator.clipboard.writeText(text+'\n'+url).then(function(){done(true);},function(){done(false);});
+  else done(false);
+}
+/* Fills el with the name form (top 10 results) and then the result card */
+function grPanel(el,game,score,ms){
+  var rank=grRank(game,score,ms);
+  function card(name,failed){
+    var hd=name?(score===10?L('HAMBALYO, ','CONGRATULATIONS, ')+name+'!':name):L('Natiijadaada','Your result');
+    el.innerHTML='<div class="gr-box"><div class="gr-hd">'+esc(hd)+'</div>'+
+      '<div class="gr-meta">'+(game==='impossible'?L('Heerar la dhammeeyay: ','Levels completed: '):L('Jawaabo sax ah: ','Correct answers: '))+score+' / 10<br>⏱ '+grTime(ms)+' · 📅 '+grDate(Date.now())+'</div>'+
+      (name&&!failed?'<div class="gr-rank">'+L('Kaalinta: ','Rank: ')+grMedal(rank)+'</div>':'')+
+      (failed?'<div class="gr-meta">'+L('Natiijada lama kaydin karin qalabkan.','The result could not be saved on this device.')+'</div>':'')+
+      '<div class="gr-btns"><button class="btn" data-gr="share">📤 '+L('La wadaag','Share')+'</button></div></div>';
+    var b=el.querySelector('[data-gr="share"]');
+    b.onclick=function(){grShare(game,name,score,ms,b);};
+  }
+  if(!rank){card('');return;}
+  var last='';try{last=localStorage.getItem(NK)||'';}catch(e){}
+  el.innerHTML='<div class="gr-box"><div class="gr-hd">🏆 '+L('Waxaad gashay 10-ka ugu sarreeya!','You made the top 10!')+'</div>'+
+    '<input class="inp" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="'+L('Magacaaga','Your name')+'" placeholder="'+L('Magacaaga','Your name')+'" value="'+esc(last)+'">'+
+    '<div class="gr-btns"><button class="btn" data-gr="skip">'+L('Ka bood','Skip')+'</button><button class="btn btn-p" data-gr="save">'+L('Kaydi','Save')+'</button></div></div>';
+  var inp=el.querySelector('input');
+  function save(){
+    var name=inp.value.replace(/\s+/g,' ').trim();
+    if(!name){inp.style.borderColor='#EF4444';inp.focus();return;}
+    card(name,!grSave(game,name,score,ms));
+  }
+  inp.onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing)save();};
+  el.querySelector('[data-gr="save"]').onclick=save;
+  el.querySelector('[data-gr="skip"]').onclick=function(){card('');};
+}
+function grBoards(){
+  var all=grLoad(),h='';
+  ['impossible','numberchain'].forEach(function(game){
+    h+='<div class="card"><h3>🏆 '+L('Natiijooyinka','Top 10')+' · '+grGameName(game)+'</h3>';
+    if(!all[game].length)h+='<div class="gr-empty">'+L('Weli natiijo ma jirto. Ciyaar oo magacaaga geli!','No results yet. Play and add your name!')+'</div>';
+    all[game].forEach(function(r,i){
+      h+='<div class="gr-row"><div class="rk">'+grMedal(i+1)+'</div><div class="who"><b>'+esc(r.name)+'</b><span>⏱ '+grTime(r.ms)+' · '+grDate(r.at)+'</span></div><div class="pt">'+r.score+' / 10</div></div>';
+    });
+    h+='</div>';
+  });
+  if(all.impossible.length||all.numberchain.length)h+='<div style="text-align:center"><button class="btn" id="grClear">🗑 '+L('Tirtir natiijooyinka','Clear results')+'</button></div>';
+  return h;
+}
 
 function mgNumberChain(parent){
   var TOTAL_ROUNDS=10, ROUND_TIME_MS=15000;
@@ -772,6 +870,7 @@ function mgNumberChain(parent){
   }
   function showResult(){
     clearAll();stopTimer();C.phase='result';
+    var ms=Date.now()-C.t0;
     var pct=Math.round(C.score/TOTAL_ROUNDS*100);
     var ic=pct>=80?'🏆':pct>=60?'🌟':pct>=40?'👍':'💪';
     var msg=pct>=80?L('Aad baad u fiican tahay!','Excellent!'):pct>=60?L('Shaqo fiican!','Good job!'):pct>=40?L('Sii wad — waad samayn kartaa!','Keep going — you can do it!'):L('Isku day mar kale!','Try again!');
@@ -781,9 +880,11 @@ function mgNumberChain(parent){
         '<div class="tt">'+L('Dhammaaday!','Finished!')+'</div>'+
         '<div class="sc">'+C.score+' / '+TOTAL_ROUNDS+'</div>'+
         '<div class="sb">'+msg+'</div>'+
+        '<div id="ncResult"></div>'+
       '</div>';
+    grPanel(stageEl.querySelector('#ncResult'),'numberchain',C.score,ms);
   }
-  function reset(){clearAll();stopTimer();C.round=1;C.score=0;C.locked=false;C.phase='play';startRound();}
+  function reset(){clearAll();stopTimer();C.round=1;C.score=0;C.locked=false;C.phase='play';C.t0=Date.now();startRound();}
   root.querySelector('#ncRestart').onclick=reset;
   reset();
   return function(){clearAll();stopTimer();};
@@ -820,6 +921,7 @@ function mgImpossible(parent){
   function showStage(){
     clearAll();
     if(I.stage>=STAGES.length){showWin();return;}
+    if(I.stage===0)I.t0=Date.now();
     var st=STAGES[I.stage];
     var code='';
     for(var i=0;i<st.len;i++)code+=Math.floor(Math.random()*10);
@@ -878,7 +980,7 @@ function mgImpossible(parent){
           update();
           if(input.length===st.len){
             if(submitTimer) clearTimeout(submitTimer);
-            submitTimer=setTimeout(submit,300);
+            submitTimer=wait(submit,300);
           }
         }
       };
@@ -893,29 +995,35 @@ function mgImpossible(parent){
   }
   function showFail(stageIdx,totalStages,correctAns,userAns){
     clearAll();
+    var ms=Date.now()-I.t0;
     mgSetScore(L('Heerka ','Level ')+(stageIdx+1)+'/'+totalStages);
     var h='<div class="imp-fail">';
     h+='<div class="ic">❌</div>';
     h+='<h2>'+L('WAAD KU FASHILANTAY!','YOU FAILED!')+'</h2>';
     h+='<div class="st">'+L('Heerka: ','Level: ')+(stageIdx+1)+' / '+totalStages+'</div>';
     h+='<div class="imp-ans"><div class="h">'+L('JAWAABTA SAXDA','CORRECT ANSWER')+'</div><div class="v">'+correctAns.split('').join(' ')+'</div></div>';
+    h+='<div id="iResult"></div>';
     h+='<div class="imp-note"><div class="t">🎯 '+L('CIYAAR AAD U ADAG','A VERY HARD GAME')+'</div><div class="b">'+L('Kuwaan oo dhan way ku fashilaan. Haddii aad gaartay heerkan, waad ku fiicantahay!','Almost everyone fails. If you reached this level, you did great!')+'</div></div>';
     h+='<button class="maroon-btn" id="iRetry" style="padding:12px 24px;font-size:13px">🔄 '+L('Isku day mar kale','Try again')+'</button>';
     h+='</div>';
     root.innerHTML=h;
+    grPanel(root.querySelector('#iResult'),'impossible',stageIdx,ms);
     root.querySelector('#iRetry').onclick=function(){I.stage=0;showStage();};
   }
   function showWin(){
     clearAll();
+    var ms=Date.now()-I.t0;
     mgSetScore('Completed ✅');
     try{localStorage.setItem('laylis.impDone','1');}catch(e){}
     var h='<div class="imp-win">';
     h+='<div class="ic">✅</div>';
     h+='<h2 style="color:#10B981;letter-spacing:2px">COMPLETED</h2>';
     h+='<div class="sub">10 / 10 — '+L('Ciyaar Adag','Impossible')+'</div>';
+    h+='<div id="iResult"></div>';
     h+='<button class="maroon-btn" id="iReplay">🔄 '+L('Dib u ciyaar','Play again')+'</button>';
     h+='</div>';
     root.innerHTML=h;
+    grPanel(root.querySelector('#iResult'),'impossible',STAGES.length,ms);
     root.querySelector('#iReplay').onclick=function(){I.stage=0;showIntro();};
   }
   showIntro();
@@ -958,6 +1066,7 @@ function bind(){
   els=document.querySelectorAll('[data-focus]');for(var w=0;w<els.length;w++){els[w].onclick=function(){var id=this.getAttribute('data-focus');S.tasks.forEach(function(tk){if(tk.id===id)S.catId=tk.catId;});S.view='timer';render();};}
   var bClear=$('bClearHis');if(bClear)bClear.onclick=function(){if(confirm(S.lang==='so'?'Ma hubtaa inaad tirtirto taariikhda oo dhan?':'Clear all history?')){S.logs=[];S.history={};saveData();S.streak=0;S.best=0;S.todaySec=0;S.lastStreakDate=null;S.todayRemainderMs=0;S.rewardedToday=false;saveProg();render();}};
   els=document.querySelectorAll('[data-game]');for(var g=0;g<els.length;g++){els[g].onclick=function(){mgOpen(this.getAttribute('data-game'));};}
+  var gc=$('grClear');if(gc)gc.onclick=function(){if(confirm(L('Ma hubtaa inaad tirtirto natiijooyinka ciyaaraha?','Clear all game results?'))){try{localStorage.removeItem(SK);localStorage.removeItem(NK);}catch(e){}render();}};
 }
 var boomTimer=null;
 function showStreakBoom(f){var el=$('streakBoom');if(!el)return;$('sbIc').textContent='🔥';$('sbTitle').textContent=t('streakBoomTitle');$('sbNum').textContent=S.streak;$('sbSub').textContent=f?t('streakBoomSub'):t('streakBoomSub2');el.setAttribute('aria-hidden','false');el.classList.add('show');if(boomTimer)clearTimeout(boomTimer);boomTimer=setTimeout(function(){el.classList.remove('show');el.setAttribute('aria-hidden','true');boomTimer=null;},2500);}
