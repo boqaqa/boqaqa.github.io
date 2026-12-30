@@ -653,13 +653,48 @@ function grTime(ms){var s=Math.round(ms/1000),r=s%60;return Math.floor(s/60)+':'
 function grDate(at){var d=new Date(at);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();}
 function grMedal(rank){return rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;}
 function grGameName(game){var g=MGGames[game];return L(g.name,g.nameEn||g.name);}
-function grShare(game,name,score,ms,btn){
-  var text='🏆 '+(name?name+' — ':'')+grGameName(game)+': '+score+'/10 · ⏱ '+grTime(ms)+'\n'+L('Ma iga badin kartaa?','Can you beat me?');
-  var url=location.origin+location.pathname;
-  if(navigator.share){navigator.share({text:text,url:url}).catch(function(){});return;}
-  function done(ok){btn.textContent=ok?L('✓ Waa la koobiyeeyay','✓ Copied'):L('Lama wadaagi karo','Cannot share');}
-  if(navigator.clipboard)navigator.clipboard.writeText(text+'\n'+url).then(function(){done(true);},function(){done(false);});
-  else done(false);
+/* Draws the result as a picture; resolves to a PNG blob, or null if it cannot be made */
+function grImage(game,name,score,ms,rank){
+  return new Promise(function(done){
+    try{
+      var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+      var x=c.getContext('2d'),g=x.createLinearGradient(0,0,W,H);
+      g.addColorStop(0,'#5A0016');g.addColorStop(.55,'#800020');g.addColorStop(1,'#B91C3C');
+      x.fillStyle=g;x.fillRect(0,0,W,H);
+      x.strokeStyle='#F5B000';x.lineWidth=8;x.strokeRect(40,40,W-80,H-80);
+      x.textAlign='center';x.textBaseline='middle';
+      var put=function(txt,y,size,color,weight){
+        do{x.font=(weight||900)+' '+size+'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';size-=2;}while(size>20&&x.measureText(txt).width>W-180);
+        x.fillStyle=color;x.fillText(txt,W/2,y);
+      };
+      put('🎯 Laylis.',125,52,'#FFFFFF');
+      put(score===10?'🏆':MGGames[game].icon,290,170,'#FFFFFF');
+      if(score===10)put(L('HAMBALYO!','CONGRATULATIONS!'),445,60,'#FBBF24');
+      if(name)put(name,555,110,'#FFFFFF');
+      put(grGameName(game),670,56,'#FBBF24');
+      put(score+' / 10',820,190,'#FFFFFF');
+      put(game==='impossible'?L('Heerar la dhammeeyay','Levels completed'):L('Jawaabo sax ah','Correct answers'),950,42,'#FCE7EC',700);
+      put((rank?L('Kaalinta: ','Rank: ')+grMedal(rank)+'   ':'')+'⏱ '+grTime(ms)+'   📅 '+grDate(Date.now()),1040,44,'#FFFFFF',700);
+      put(L('Ma iga badin kartaa?','Can you beat me?'),1160,54,'#FBBF24');
+      put(location.host,1245,36,'#FCE7EC',700);
+      c.toBlob(done,'image/png');
+    }catch(e){done(null);}
+  });
+}
+/* Shares the picture; without a share menu for files it is downloaded instead */
+function grShare(game,name,score,ms,blob,btn){
+  var text='🏆 '+(name?name+' — ':'')+grGameName(game)+': '+score+'/10 · ⏱ '+grTime(ms)+'\n'+L('Ma iga badin kartaa?','Can you beat me?')+'\n'+location.origin+location.pathname;
+  var file=null;
+  try{if(blob)file=new File([blob],'laylis-natiijo.png',{type:'image/png'});}catch(e){}
+  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:text}).catch(function(){});return;}
+  if(blob){
+    var a=document.createElement('a'),u=URL.createObjectURL(blob);
+    a.href=u;a.download='laylis-natiijo.png';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u);},10000);
+    btn.textContent=L('✓ Sawirka waa la soo dejiyay','✓ Picture downloaded');return;
+  }
+  if(navigator.share)navigator.share({text:text}).catch(function(){});
+  else btn.textContent=L('Lama wadaagi karo','Cannot share');
 }
 /* Fills el with the name form (top 10 results) and then the result card */
 function grPanel(el,game,score,ms){
@@ -672,7 +707,9 @@ function grPanel(el,game,score,ms){
       (failed?'<div class="gr-meta">'+L('Natiijada lama kaydin karin qalabkan.','The result could not be saved on this device.')+'</div>':'')+
       '<div class="gr-btns"><button class="btn" data-gr="share">📤 '+L('La wadaag','Share')+'</button></div></div>';
     var b=el.querySelector('[data-gr="share"]');
-    b.onclick=function(){grShare(game,name,score,ms,b);};
+    /* drawn ahead of the tap, so the share menu opens straight away */
+    var pic=grImage(game,name,score,ms,name&&!failed?rank:0);
+    b.onclick=function(){pic.then(function(blob){grShare(game,name,score,ms,blob,b);});};
   }
   if(!rank){card('');return;}
   var last='';try{last=localStorage.getItem(NK)||'';}catch(e){}
